@@ -776,7 +776,7 @@ void tf32_mma_balance_kernel (
         tf32_m16n8k8(fragB0[0], fragA, fragC[0]);
         tf32_m16n8k8(fragB0[1], fragA, fragC[1]);
     } else {
-        tf32_m16n8k8(fragB1[1], fragA, fragC[0]);
+        tf32_m16n8k8(fragB1[0], fragA, fragC[0]);
         tf32_m16n8k8(fragB1[1], fragA, fragC[1]);
     }
 
