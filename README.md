@@ -19,7 +19,7 @@
 1. Clone the repository
 
     ```
-    git clone https://github.com/AI4SClab/AccSpMM.git
+    git clone https://github.com/Hyaloid/AccSpMM.git
     cd AccSpMM
     ```
 
@@ -31,6 +31,12 @@
     cd ..
     ./mma $file_path $feature_dim   # you can use the matrix in folder dataset/test
     ```
+
+## License
+
+Unless otherwise noted, this repository is licensed under the MIT License (see [LICENSE](LICENSE)).
+
+> **Note:** The [AccOrder/](AccOrder/) subdirectory is governed by its own separate **Non-Commercial Research and Evaluation License** (no commercial use, no redistribution, no modification, and no closed-source incorporation). See [AccOrder/LICENSE](AccOrder/LICENSE) for details.
 
 ## Citation
 

@@ -1,0 +1,10 @@
+*.o
+.*.swp
+.*.swo
+.*.P
+*.exe
+*.log
+preprocess
+acc_order.txt
+tmp.txt
+src/log/

@@ -1,0 +1,55 @@
+NON-COMMERCIAL RESEARCH AND EVALUATION SOFTWARE LICENSE AGREEMENT
+
+Copyright (c) 2025-2026 Haisha Zhao ("Licensor"). All rights reserved.
+
+IMPORTANT: This license applies exclusively to the AccOrder directory and all
+source code, headers, build files, and documentation contained therein (the
+"Software"). The Software is NOT governed by the MIT License located in the
+root directory of the AccSpMM repository.
+
+By downloading, accessing, compiling, or using the Software, you ("User") agree
+to be bound by the terms of this Agreement. If you do not agree to these terms,
+do not use the Software and delete all copies in your possession.
+
+1. Grant of Limited Evaluation License
+   Subject to the terms of this Agreement, Licensor grants User a non-exclusive,
+   non-transferable, non-sublicensable, revocable, royalty-free license to
+   download, compile, and execute the Software solely for internal,
+   non-commercial academic research and evaluation purposes.
+
+2. Restrictions
+   User shall NOT, in whole or in part, directly or indirectly, without prior
+   written permission from Licensor:
+   (a) Commercial Use: Use the Software for any commercial purpose, including
+       but not limited to commercial products, commercial services, internal
+       commercial R&D, or production deployment;
+   (b) No Redistribution: Sell, lease, assign, publish, distribute, sublicense,
+       or otherwise transfer the Software (in source or compiled binary form)
+       to any third party;
+   (c) No Modification or Derivative Works: Modify, adapt, translate, reverse
+       engineer, or create derivative works based on the Software;
+   (d) No Proprietary / Closed-Source Incorporation: Incorporate, link, bundle,
+       or integrate the Software into any other software, library, or closed-
+       source/proprietary system.
+
+3. Attribution
+   If User publishes any academic paper, technical report, or presentation that
+   uses or evaluates the Software, User shall cite the Acc-SpMM paper
+   (PPoPP 2025) as specified in AccOrder/README.md.
+
+4. Ownership and Commercial Licensing
+   Licensor retains all right, title, and interest in and to the Software,
+   including all copyrights and intellectual property rights. Any use outside
+   the scope of Section 1 requires a separate written license from Licensor.
+
+5. Termination
+   This Agreement terminates automatically without notice if User breaches any
+   of its terms. Upon termination, User must immediately cease all use of the
+   Software and destroy all copies.
+
+6. Disclaimer of Warranty and Limitation of Liability
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL
+   LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM
+   OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
