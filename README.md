@@ -32,6 +32,31 @@
     ./mma $file_path $feature_dim   # you can use the matrix in folder dataset/test
     ```
 
+## Graph Reordering (AccOrder)
+
+The [AccOrder/](AccOrder/) subdirectory provides a standalone, dependency-free C++17 CPU implementation of the graph vertex reordering algorithm used in Acc-SpMM to concentrate nonzeros into denser 16×8 Tensor Core blocks.
+
+### Requirements
+
+- `g++` (>= 7) or `clang++` (>= 5) with C++17 support
+- `make`
+- CPU-only (no CUDA, Boost, OpenMP, or other external libraries required)
+
+### Build and Run
+
+```sh
+cd AccOrder/src
+make                  # Uses g++ by default; on macOS you can use: make CXX=clang++
+./preprocess ../examples/sample.mtx
+```
+
+Replace `../examples/sample.mtx` with any Matrix Market (`.mtx`) coordinate file. Running `./preprocess` generates:
+
+- `AccOrder/src/acc_order.txt`: the reordered vertex mapping (line `i` stores the original vertex ID mapped to new ID `i`)
+- `AccOrder/src/log/<matrix_filename>.log`: 16×8 TC block statistics comparing **Original**, **Community Order**, and **AccOrder**
+
+For full documentation, log format details, and benchmark results, see [AccOrder/README.md](AccOrder/README.md).
+
 ## License
 
 Unless otherwise noted, this repository is licensed under the MIT License (see [LICENSE](LICENSE)).

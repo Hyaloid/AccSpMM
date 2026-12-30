@@ -206,7 +206,7 @@ int main(int argc, char** argv) {
     METCFBit<MAT_VAL_TYPE> metcf_bit;
     metcf_bit.convertFromCSR(csr);
     vint numNodes = coo->rows;
-    vint numEdges = coo->nnz;
+    vint numEdges = csr.nnz;
     
     bool load_balance = balanceStrategy(metcf_bit, 
                                         metcf_bit.tcOffset.size() - 1, 

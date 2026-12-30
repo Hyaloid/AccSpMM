@@ -139,6 +139,45 @@ public:
             row_ptr[i] = row_ptr[i - 1];
         }
         row_ptr[0] = 0;
+
+        // Both bitmap formats decode values in ascending column order.
+        // A bit can represent only one value, so combine duplicate coordinates.
+        std::vector<std::pair<vint, DataType>> entries;
+        vint write = 0;
+        for (vint r = 0; r < rows; ++r) {
+            const vint begin = row_ptr[r], end = row_ptr[r + 1];
+            row_ptr[r] = write;
+            if (std::is_sorted(col_idx.begin() + begin, col_idx.begin() + end) &&
+                std::adjacent_find(col_idx.begin() + begin, col_idx.begin() + end) == col_idx.begin() + end) {
+                if (write != begin) {
+                    for (vint j = begin; j < end; ++j) {
+                        col_idx[write] = col_idx[j];
+                        data[write++] = data[j];
+                    }
+                } else {
+                    write = end;
+                }
+                continue;
+            }
+
+            entries.clear();
+            for (vint j = begin; j < end; ++j) {
+                entries.emplace_back(col_idx[j], data[j]);
+            }
+            std::stable_sort(entries.begin(), entries.end(),
+                [](const auto& a, const auto& b) { return a.first < b.first; });
+            for (const auto& entry : entries) {
+                if (write > row_ptr[r] && col_idx[write - 1] == entry.first) {
+                    data[write - 1] += entry.second;
+                } else {
+                    col_idx[write] = entry.first;
+                    data[write++] = entry.second;
+                }
+            }
+        }
+        row_ptr[rows] = nnz = write;
+        col_idx.resize(nnz);
+        data.resize(nnz);
     }
     
     void show() const override {
